@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garam Ice Cream | Chocolate Waffles</title>
+  <meta name="description" content="Garam Ice Cream - Premium street dessert experience with chocolate waffles, ice cream specials and delicious sweet treats." />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0f0b09;
+      color: #fff6ef;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: auto;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, #ffb347, #ff7a18);
+      color: #2b1406;
+      text-align: center;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: .3px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 11, 9, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 167, 61, 0.14);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      gap: 18px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffb347;
+      line-height: 1.1;
+    }
+
+    .logo span {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: #fff0df;
+      text-transform: uppercase;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #f5dcc4;
+      font-size: 15px;
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffb347;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: none;
+      transition: 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ffb347, #ff7a18);
+      color: #2a1407;
+      box-shadow: 0 12px 28px rgba(255, 140, 40, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 38px rgba(255, 140, 40, 0.35);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 179, 71, 0.35);
+      color: #ffd8b0;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 179, 71, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      padding: 95px 0 80px;
+      background:
+        linear-gradient(rgba(15, 11, 9, 0.65), rgba(15, 11, 9, 0.92)),
+        url('https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 179, 71, 0.10);
+      color: #ffb347;
+      border: 1px solid rgba(255, 179, 71, 0.2);
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      font-size: 58px;
+      line-height: 1.05;
+      margin-bottom: 18px;
+      color: #fff8f2;
+    }
+
+    .hero h1 span {
+      color: #ffb347;
+    }
+
+    .hero p {
+      max-width: 640px;
+      color: #f5decb;
+      font-size: 18px;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-points div {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,179,71,0.12);
+      padding: 10px 14px;
+      border-radius: 14px;
+      color: #ffe7cf;
+      font-size: 14px;
+    }
+
+    .hero-card {
+      background: rgba(30, 18, 12, 0.92);
+      border: 1px solid rgba(255, 179, 71, 0.16);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-card h3 {
+      color: #ffb347;
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .hero-card p {
+      color: #f2dbc6;
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .hero-price {
+      font-size: 42px;
+      font-weight: 800;
+      color: #fff8f0;
+      margin-bottom: 10px;
+    }
+
+    .hero-price span {
+      font-size: 18px;
+      color: #ffb347;
+      font-weight: 600;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-head h2 {
+      font-size: 40px;
+      margin-bottom: 14px;
+      color: #fff4eb;
+    }
+
+    .section-head p {
+      max-width: 720px;
+      margin: auto;
+      font-size: 17px;
+      color: #ead1bc;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .about-image img {
+      border-radius: 26px;
+      box-shadow: 0 16px 38px rgba(0,0,0,0.35);
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-content h3 {
+      font-size: 34px;
+      margin-bottom: 18px;
+      color: #fff0e0;
+    }
+
+    .about-content p {
+      color: #ebd5c0;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .feature-box {
+      background: #17100d;
+      border: 1px solid rgba(255,179,71,0.12);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .feature-box h4 {
+      color: #ffb347;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .feature-box p {
+      margin: 0;
+      color: #ead3bc;
+      font-size: 14px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .menu-card {
+      background: linear-gradient(180deg, #18100c, #110b09);
+      border: 1px solid rgba(255,179,71,0.12);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: 0.35s ease;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 38px rgba(0,0,0,0.30);
+      border-color: rgba(255,179,71,0.26);
+    }
+
+    .menu-card img {
+      height: 240px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .menu-content {
+      padding: 22px;
+    }
+
+    .menu-content h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      color: #fff3e6;
+    }
+
+    .menu-content p {
+      color: #e4ccb6;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .menu-tag {
+      color: #ffb347;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .highlight-section {
+      background: linear-gradient(135deg, #21130d, #130c09);
+    }
+
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(255,179,71,0.16), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,179,71,0.18);
+      border-radius: 28px;
+      padding: 44px;
+      text-align: center;
+      box-shadow: 0 20px 42px rgba(0,0,0,0.22);
+    }
+
+    .highlight-box h2 {
+      font-size: 46px;
+      color: #fff7ef;
+      margin-bottom: 12px;
+    }
+
+    .highlight-box h2 span {
+      color: #ffb347;
+    }
+
+    .highlight-box p {
+      color: #edd4be;
+      font-size: 18px;
+      margin-bottom: 22px;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .why-card {
+      background: #17100d;
+      border-radius: 20px;
+      border: 1px solid rgba(255,179,71,0.12);
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .why-card h3 {
+      color: #ffb347;
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .why-card p {
+      color: #ead4be;
+      font-size: 14px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .gallery-grid img {
+      height: 270px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 22px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.24);
+    }
+
+    .testimonial-box {
+      background: linear-gradient(135deg, #19100c, #110a08);
+      border: 1px solid rgba(255,179,71,0.12);
+      border-radius: 28px;
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .testimonial-box h3 {
+      font-size: 30px;
+      color: #ffb347;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-box p {
+      color: #f1dbc7;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .testimonial-box span {
+      color: #d8b894;
+      font-size: 15px;
+    }
+
+    .contact-section {
+      background: linear-gradient(180deg, #18100c, #0f0b09);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contact-card {
+      background: #17100d;
+      border: 1px solid rgba(255,179,71,0.12);
+      border-radius: 24px;
+      padding: 30px;
+    }
+
+    .contact-card h3 {
+      color: #ffb347;
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+
+    .contact-card p {
+      color: #edd7c3;
+      margin-bottom: 14px;
+      font-size: 16px;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin-top: 16px;
+    }
+
+    .contact-list li {
+      margin-bottom: 12px;
+      color: #fff0df;
+      font-size: 16px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,179,71,0.14);
+      background: #100b09;
+      color: #fff8f1;
+      font-size: 15px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,179,71,0.1);
+      padding: 24px 0;
+      text-align: center;
+      color: #cfaf8c;
+      font-size: 14px;
+      background: #0d0908;
+    }
+
+    .floating-whatsapp {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 999;
+      background: #25D366;
+      color: white;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      font-weight: bold;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+
+    @media (max-width: 992px) {
+      nav,
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .menu-grid,
+      .why-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero h1 {
+        font-size: 44px;
+      }
+
+      .section-head h2 {
+        font-size: 34px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .menu-grid,
+      .why-grid,
+      .gallery-grid,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .section-head h2 {
+        font-size: 28px;
+      }
+
+      .highlight-box {
+        padding: 28px 20px;
+      }
+
+      .highlight-box h2 {
+        font-size: 32px;
+      }
+
+      .logo {
+        font-size: 22px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    🍨 Premium Street Dessert Experience | Chocolate Waffles • Ice Cream Specials • Franchise Enquiry
+  </div>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          GARAM ICE CREAM
+          <span>Chocolate Waffles</span>
+        </div>
+
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#menu">Menu</a>
+          <a href="#special">Special</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <a href="https://wa.me/919378353552" target="_blank" class="btn btn-primary">Order Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">Hot Trend • Cool Taste • Premium Street Vibe</div>
+          <h1>Hot Branding. Cool Taste. <span>Irresistible Desserts.</span></h1>
+          <p>
+            Garam Ice Cream serves a unique dessert experience with chocolate waffles,
+            loaded sweet treats and eye-catching presentation that people love to taste and share.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="https://wa.me/919378353552" target="_blank" class="btn btn-primary">Order on WhatsApp</a>
+            <a href="#menu" class="btn btn-outline">Explore Menu</a>
+          </div>
+
+          <div class="hero-points">
+            <div>🍫 Chocolate Waffles</div>
+            <div>🍨 Ice Cream Specials</div>
+            <div>🔥 Premium Street Vibe</div>
+            <div>📍 Youth Favourite Spot</div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h3>Most Loved Experience</h3>
+          <div class="hero-price">Dessert <span>That Stands Out</span></div>
+          <p>
+            Perfect for evening cravings, friend meetups and customers who love a trendy,
+            tasty and premium-looking street dessert experience.
+          </p>
+          <p>
+            From waffles to loaded ice cream bowls, every item is designed to look tempting
+            and taste unforgettable.
+          </p>
+          <a href="https://wa.me/919378353552" target="_blank" class="btn btn-primary" style="margin-top: 10px;">Quick Enquiry</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=1200&q=80" alt="Dessert counter">
+        </div>
+
+        <div class="about-content">
+          <h3>A Street Dessert Brand With Premium Appeal</h3>
+          <p>
+            Garam Ice Cream combines the fun of street food with the visual appeal of a premium dessert brand.
+            The result is a unique experience people remember, enjoy and recommend.
+          </p>
+          <p>
+            Whether it’s chocolate waffles, loaded ice cream bowls or delicious sweet combinations,
+            every item is made to attract attention and satisfy cravings.
+          </p>
+
+          <div class="feature-grid">
+            <div class="feature-box">
+              <h4>Unique Concept</h4>
+              <p>A catchy and memorable dessert idea that instantly grabs attention.</p>
+            </div>
+            <div class="feature-box">
+              <h4>Evening Crowd Favourite</h4>
+              <p>Perfect for high footfall areas and customers looking for sweet treats.</p>
+            </div>
+            <div class="feature-box">
+              <h4>Visual Attraction</h4>
+              <p>Presentation that looks premium and social-media friendly.</p>
+            </div>
+            <div class="feature-box">
+              <h4>Fast Service</h4>
+              <p>Quick preparation with tasty and satisfying dessert options.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="container">
+      <div class="section-head">
+        <h2>Popular Menu Highlights</h2>
+        <p>
+          A premium mix of chocolate waffles, loaded dessert creations and delicious ice cream treats.
+        </p>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=900&q=80" alt="Chocolate Waffles">
+          <div class="menu-content">
+            <h3>Chocolate Waffles</h3>
+            <p>Warm, soft and loaded with rich chocolate flavours for dessert lovers.</p>
+            <div class="menu-tag">Hot Favourite • Premium Taste</div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=900&q=80" alt="Ice Cream Sundae">
+          <div class="menu-content">
+            <h3>Ice Cream Sundaes</h3>
+            <p>Cool, creamy and topping-loaded desserts that customers love to repeat.</p>
+            <div class="menu-tag">Creamy • Loaded • Popular</div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=80" alt="Dessert Bowl">
+          <div class="menu-content">
+            <h3>Dessert Bowls</h3>
+            <p>Tempting bowls packed with flavour, crunch, syrup and sweet satisfaction.</p>
+            <div class="menu-tag">Rich • Sweet • Eye Catching</div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1464306076886-da185f6a9d05?auto=format&fit=crop&w=900&q=80" alt="Choco Drizzle">
+          <div class="menu-content">
+            <h3>Choco Drizzle Specials</h3>
+            <p>Loaded chocolate textures designed for people who love intense sweet flavour.</p>
+            <div class="menu-tag">Chocolate Loaded • Trending</div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1488900128323-21503983a07e?auto=format&fit=crop&w=900&q=80" alt="Sweet Snacks">
+          <div class="menu-content">
+            <h3>Quick Sweet Bites</h3>
+            <p>Perfect small dessert picks for evening hunger and instant cravings.</p>
+            <div class="menu-tag">Quick • Tasty • Loved</div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1523294587484-bae6cc870010?auto=format&fit=crop&w=900&q=80" alt="Signature Desserts">
+          <div class="menu-content">
+            <h3>Signature Dessert Plates</h3>
+            <p>Premium-looking combinations that create a strong first impression.</p>
+            <div class="menu-tag">Signature • Premium • Share Worthy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="special" class="highlight-section">
+    <div class="container">
+      <div class="highlight-box">
+        <h2>More Than Ice Cream. <span>It’s a Full Dessert Experience.</span></h2>
+        <p>
+          Garam Ice Cream is designed to attract the evening crowd, impress young customers
+          and turn a simple stall into a premium food brand experience.
+        </p>
+        <a href="https://wa.me/919378353552" target="_blank" class="btn btn-primary">Book / Enquire Now</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2>Why Customers Love It</h2>
+        <p>
+          Because it looks great, tastes amazing and creates a memorable street food dessert vibe.
+        </p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <h3>Unique Branding</h3>
+          <p>A memorable name and stylish food stall concept that stands out.</p>
+        </div>
+        <div class="why-card">
+          <h3>Premium Presentation</h3>
+          <p>Looks attractive enough to impress both offline customers and online viewers.</p>
+        </div>
+        <div class="why-card">
+          <h3>Youth Appeal</h3>
+          <p>Perfect for evening hangouts, dessert cravings and social media sharing.</p>
+        </div>
+        <div class="why-card">
+          <h3>Fast Moving Menu</h3>
+          <p>Easy-to-love dessert options that work well in a busy stall setup.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <h2>Sweet Visual Gallery</h2>
+        <p>
+          A premium digital preview of the dessert vibe customers experience at the stall.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=900&q=80" alt="Dessert gallery 1">
+        <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=900&q=80" alt="Dessert gallery 2">
+        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=80" alt="Dessert gallery 3">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="testimonial-box">
+        <h3>Built to Attract. Made to Sell.</h3>
+        <p>
+          “A premium-looking dessert brand creates stronger attraction, more curiosity
+          and better customer pull — both offline and online.”
+        </p>
+        <span>Garam Ice Cream • Chocolate Waffles</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Order / Enquire Today</h2>
+        <p>
+          Call, WhatsApp or send a quick enquiry for orders, collaboration or franchise discussion.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Contact Details</h3>
+          <p>Get in touch for quick orders, menu enquiries and business discussions.</p>
+
+          <ul class="contact-list">
+            <li>📞 Bibvewadi Branch: <a href="tel:+919579656237">9579656237</a></li>
+            <li>💼 Franchise Enquiry: <a href="tel:+919378353552">9378353552</a></li>
+            <li>💬 WhatsApp Quick Chat: <a href="https://wa.me/919378353552" target="_blank">Start Chat</a></li>
+            <li>🍨 Specialities: Chocolate Waffles, Ice Cream, Dessert Bowls, Signature Sweet Treats</li>
+          </ul>
+
+          <div class="contact-actions">
+            <a href="tel:+919579656237" class="btn btn-outline">Call Now</a>
+            <a href="https://wa.me/919378353552" target="_blank" class="btn btn-primary">WhatsApp Order</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h3>Send Quick Enquiry</h3>
+          <form onsubmit="sendToWhatsApp(event)">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="text" id="interest" placeholder="Order / Franchise / Collaboration" required>
+            <input type="tel" id="phone" placeholder="Your Phone Number" required>
+            <textarea id="message" placeholder="Tell us what you want to order or ask..." required></textarea>
+            <button type="submit" class="btn btn-primary">Send on WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Garam Ice Cream - Chocolate Waffles | Premium street dessert experience
+  </footer>
+
+  <a class="floating-whatsapp" href="https://wa.me/919378353552" target="_blank" title="WhatsApp Chat">
+    W
+  </a>
+
+  <script>
+    function sendToWhatsApp(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const interest = document.getElementById('interest').value;
+      const phone = document.getElementById('phone').value;
+      const message = document.getElementById('message').value;
+
+      const text = `Hello Garam Ice Cream,%0A%0AMy Name: ${name}%0AInterest: ${interest}%0APhone: ${phone}%0AMessage: ${message}%0A%0APlease share details.`;
+      const whatsappURL = `https://wa.me/919378353552?text=${text}`;
+
+      window.open(whatsappURL, '_blank');
+    }
+  </script>
+
+</body>
+</html>
